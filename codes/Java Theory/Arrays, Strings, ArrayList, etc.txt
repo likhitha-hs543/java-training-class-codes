@@ -1,0 +1,112 @@
+/* 
+---------------------------------------------------------------
+Java Arrays, Strings, ArrayList, etc.
+---------------------------------------------------------------
+
+1) Arrays
+---------------------------------------------------------------
+- Fixed size, stores elements of the same type.
+- Index-based (0 to n-1).
+- Stored in heap, reference in stack.
+- Default values: int → 0, boolean → false, object → null.
+
+Declaration:
+int[] arr = new int[5];          // size 5, default values 0
+int[] arr2 = {1, 2, 3, 4, 5};    // initialized directly
+
+Access:
+arr[0] = 10;
+System.out.println(arr[0]);
+
+Length:
+System.out.println(arr.length);
+
+Multidimensional Arrays:
+int[][] matrix = new int[3][3];
+matrix[0][0] = 1;
+
+---------------------------------------------------------------
+2) String (Immutable)
+---------------------------------------------------------------
+- String objects are immutable (cannot be changed).
+- Stored in String Constant Pool (SCP) if created using "".
+- 'new String()' creates object in heap.
+
+Examples:
+String s1 = "Hello";          // in SCP
+String s2 = new String("Hi"); // in heap
+
+Important methods:
+s.length();       // returns length
+s.charAt(0);      // returns char at index
+s.equals("Hi");   // compares values
+s.equalsIgnoreCase("hi");
+s.substring(0,3); // substring
+s.toUpperCase(), s.toLowerCase()
+s.trim();         // removes spaces
+s.contains("abc");
+s.split(" ");     // split by space
+
+String concatenation:
+s1 + s2
+s1.concat(s2)
+
+---------------------------------------------------------------
+3) StringBuilder & StringBuffer
+---------------------------------------------------------------
+- StringBuilder → mutable, faster, not thread-safe.
+- StringBuffer → mutable, thread-safe, slower.
+
+Example:
+StringBuilder sb = new StringBuilder("Hello");
+sb.append(" World"); // modifies existing object
+
+---------------------------------------------------------------
+4) ArrayList (Dynamic Array)
+---------------------------------------------------------------
+- Part of java.util package.
+- Resizable array, unlike normal arrays.
+- Stores objects (not primitives directly).
+- Allows duplicates, maintains insertion order.
+
+Declaration:
+ArrayList<Integer> list = new ArrayList<>();
+
+Methods:
+list.add(10);        // add element
+list.get(0);         // get element
+list.set(0, 20);     // update element
+list.remove(0);      // remove element by index
+list.size();         // length
+list.contains(30);   // check presence
+list.clear();        // remove all elements
+list.isEmpty();      // check empty
+
+Iteration:
+for(int i=0; i<list.size(); i++) { }
+for(int x : list) { }   // enhanced for loop
+list.forEach(System.out::println); // lambda
+
+---------------------------------------------------------------
+5) Difference Between Array & ArrayList
+---------------------------------------------------------------
+Array → fixed size, can hold primitives & objects.
+ArrayList → dynamic size, holds only objects, many utility methods.
+
+---------------------------------------------------------------
+6) Other Useful Collections
+---------------------------------------------------------------
+- LinkedList → like ArrayList but faster insert/delete in middle.
+- HashSet → no duplicates, no order maintained.
+- TreeSet → no duplicates, sorted order.
+- HashMap → key-value pairs, allows null key, unordered.
+- Hashtable → key-value pairs, synchronized (thread-safe), no nulls.
+
+---------------------------------------------------------------
+Key Points:
+---------------------------------------------------------------
+- Arrays are fixed, ArrayList is dynamic.
+- String is immutable → use StringBuilder/StringBuffer for modifications.
+- Collections framework gives powerful data structures.
+---------------------------------------------------------------
+*/

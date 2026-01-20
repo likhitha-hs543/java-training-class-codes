@@ -1,0 +1,97 @@
+/* 
+---------------------------------------------------------------
+OOPS in Java (Object-Oriented Programming System)
+---------------------------------------------------------------
+
+Definition:
+- OOPS = Programming paradigm based on objects.
+- Objects = real-world entities with state (fields/variables) and behavior (methods).
+- Main goals: Reusability, Modularity, Flexibility, Maintainability.
+
+---------------------------------------------------------------
+4 Pillars of OOPS
+---------------------------------------------------------------
+
+1) Encapsulation  → "Wrapping data + methods together"
+   - Achieved using classes, private fields, and public getters/setters.
+   - Hides data → controlled access.
+   - Example: 
+     class Student {
+         private String name;
+         public void setName(String name) { this.name = name; }
+         public String getName() { return name; }
+     }
+
+2) Inheritance  → "Reusability"
+   - One class acquires properties & behaviors of another.
+   - `extends` keyword.
+   - Types: Single, Multilevel, Hierarchical, Hybrid (not supported directly).
+   - Example:
+     class Animal { void eat() {} }
+     class Dog extends Animal { void bark() {} }
+
+3) Polymorphism  → "Many forms"
+   - Compile-time (Method Overloading).
+   - Runtime (Method Overriding).
+   - Example:
+     Overloading → same method name, different parameters.
+     Overriding → subclass changes parent method behavior.
+
+4) Abstraction  → "Hiding implementation details"
+   - Abstract class (0–100% abstraction).
+   - Interface (100% abstraction till Java 7).
+   - Focus on *what* not *how*.
+
+---------------------------------------------------------------
+Other Important OOPS Concepts
+---------------------------------------------------------------
+
+- Class:
+   Blueprint/template for creating objects.
+
+- Object:
+   Instance of a class.
+
+- `this` keyword:
+   Refers to current object.
+   Used to differentiate instance variables from local variables.
+   Can be used to call other constructors (this()).
+
+- `super` keyword:
+   Refers to parent class.
+   Used to call parent class constructor/method/variable.
+
+- Constructor:
+   Special method with same name as class.
+   Called automatically when object is created.
+   Types: Default, Parameterized, Copy constructor (manually in Java).
+   Can be overloaded but not overridden.
+
+- Method Overloading:
+   Same method name, different parameter list.
+   Happens at compile-time.
+
+- Method Overriding:
+   Subclass redefines parent class method.
+   Happens at runtime (dynamic binding).
+   Needs inheritance + same signature.
+
+---------------------------------------------------------------
+Advantages of OOPS:
+---------------------------------------------------------------
+- Code reusability
+- Modularity
+- Scalability
+- Data hiding
+- Easy maintenance
+
+---------------------------------------------------------------
+Real-life Examples:
+---------------------------------------------------------------
+- Encapsulation → ATM card details hidden, only PIN access.
+- Inheritance → Dog "is-a" Animal.
+- Polymorphism → Person: acts as student, employee, etc.
+- Abstraction → Car driver uses steering, doesn’t know engine details.
+
+---------------------------------------------------------------
+*/

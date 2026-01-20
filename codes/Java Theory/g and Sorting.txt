@@ -1,0 +1,35 @@
+/*
+======================================================
+🔹 SORTING ALGORITHMS CHEAT SHEET
+======================================================
+
+ Algorithm       | Best Case   | Average Case | Worst Case | Space   | Approach / Notes
+-----------------|-------------|--------------|------------|---------|----------------------------
+ Bubble Sort     | O(n)        | O(n²)        | O(n²)      | O(1)    | Brute Force, simple, rare
+ Selection Sort  | O(n²)       | O(n²)        | O(n²)      | O(1)    | Brute Force, not stable
+ Insertion Sort  | O(n)        | O(n²)        | O(n²)      | O(1)    | Incremental, good if nearly sorted
+ Merge Sort      | O(n log n)  | O(n log n)   | O(n log n) | O(n)    | Divide & Conquer, stable
+ Quick Sort      | O(n log n)  | O(n log n)   | O(n²)      | O(log n)| Divide & Conquer, fast in practice
+ Heap Sort       | O(n log n)  | O(n log n)   | O(n log n) | O(1)    | Heap-based, not stable
+ Counting Sort   | O(n+k)      | O(n+k)       | O(n+k)     | O(n+k)  | Distribution-based, only for integers
+ Radix Sort      | O(nk)       | O(nk)        | O(nk)      | O(n+k)  | Non-comparison, digit-wise
+ Bucket Sort     | O(n+k)      | O(n+k)       | O(n²)      | O(n+k)  | Distribution-based, depends on input
+
+======================================================
+🔹 SEARCHING ALGORITHMS CHEAT SHEET
+======================================================
+
+ Algorithm       | Best Case   | Average Case | Worst Case | Space   | Approach / Notes
+-----------------|-------------|--------------|------------|---------|----------------------------
+ Linear Search   | O(1)        | O(n)         | O(n)       | O(1)    | Brute Force
+ Binary Search   | O(1)        | O(log n)     | O(log n)   | O(1)    | Divide & Conquer (needs sorted array)
+
+======================================================
+⭐️ Quick Notes:
+- Stable Sorts → Insertion, Merge, Counting, Radix
+- In-place Sorts → Bubble, Selection, Insertion, Quick, Heap
+- Libraries:
+   - Java Arrays.sort() → QuickSort (primitives), TimSort/MergeSort (objects)
+   - Python sort() → TimSort (Merge + Insertion hybrid)
+======================================================
+*/

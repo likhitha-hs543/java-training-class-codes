@@ -1,0 +1,81 @@
+/* 
+---------------------------------------------------------------
+CONSTRUCTORS + super + this (Java)
+---------------------------------------------------------------
+
+CONSTRUCTORS:
+- Special methods to initialize objects.
+- Same name as class, no return type.
+- Automatically called when object is created.
+- Can be overloaded, but not overridden.
+
+Types:
+1. Default Constructor (added by compiler if none written).
+2. No-arg Constructor → explicitly written with no params.
+3. Parameterized Constructor → takes arguments.
+4. Copy Constructor (manual in Java, not automatic like C++).
+
+---------------------------------------------------------------
+'this' Keyword:
+- Refers to current object of the class.
+- Common uses:
+  1. Access instance variables when local variable shadows them.
+     this.x = x;
+  2. Call another constructor in the same class → this().
+     Example:
+       class A {
+           A() { this(10); }
+           A(int x) { System.out.println(x); }
+       }
+  3. Pass current object as argument.
+     someMethod(this);
+
+---------------------------------------------------------------
+'super' Keyword:
+- Refers to immediate parent class.
+- Common uses:
+  1. Call parent class constructor → super().
+     - Must be first statement inside child constructor.
+     - If not written, compiler inserts super() automatically (calls parent no-arg constructor).
+  2. Access parent class variables when hidden by child.
+     super.x
+  3. Call parent class methods when overridden.
+     super.show();
+
+Example:
+class Parent {
+    Parent() { System.out.println("Parent constructor"); }
+    void display() { System.out.println("Parent display"); }
+}
+
+class Child extends Parent {
+    Child() {
+        super(); // calls Parent constructor
+        System.out.println("Child constructor");
+    }
+    void display() {
+        super.display(); // call parent method
+        System.out.println("Child display");
+    }
+}
+
+---------------------------------------------------------------
+Execution Order on Object Creation:
+1. Static blocks of parent
+2. Static blocks of child
+3. Parent instance blocks
+4. Parent constructor
+5. Child instance blocks
+6. Child constructor
+
+---------------------------------------------------------------
+Important Notes:
+1. this() → calls another constructor in the same class.
+   super() → calls parent class constructor.
+2. this() and super() must be the *first statement* inside constructor.
+3. You cannot use both this() and super() in the same constructor.
+4. Private constructor → restricts object creation (Singleton).
+5. Constructors are not inherited, but parent constructors run first.
+6. final classes can’t be extended → no super usage possible.
+---------------------------------------------------------------
+*/

@@ -1,0 +1,97 @@
+/* 
+---------------------------------------------------------------
+Abstraction in Java
+---------------------------------------------------------------
+
+Definition:
+- Abstraction = Hiding implementation details and showing only the essential features.
+- Focuses on **what** an object does, not **how** it does.
+- Achieved using:
+  1) Abstract Classes
+  2) Interfaces
+
+---------------------------------------------------------------
+1) Abstract Class
+---------------------------------------------------------------
+- Declared with `abstract` keyword.
+- Can have both abstract methods (no body) + normal methods (with body).
+- Cannot be instantiated (object cannot be created).
+- Must be extended by a subclass.
+- If a subclass extends an abstract class → it must implement all abstract methods.
+
+Example:
+abstract class Animal {
+    abstract void sound();   // abstract method
+    void sleep() {           // normal method
+        System.out.println("Sleeping...");
+    }
+}
+class Dog extends Animal {
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+Animal a = new Dog();
+a.sound();  // Dog barks
+a.sleep();  // Sleeping...
+
+---------------------------------------------------------------
+2) Interface
+---------------------------------------------------------------
+- 100% abstract (till Java 7).
+- From Java 8 → can have **default** and **static** methods with body.
+- From Java 9 → can also have **private methods** inside interface.
+- Supports **multiple inheritance** (a class can implement multiple interfaces).
+- All methods in interface are public and abstract by default.
+- Variables are public, static, and final (constants).
+
+Example:
+interface Vehicle {
+    void start();
+}
+interface MusicSystem {
+    void playMusic();
+}
+class Car implements Vehicle, MusicSystem {
+    public void start() {
+        System.out.println("Car starts");
+    }
+    public void playMusic() {
+        System.out.println("Playing music...");
+    }
+}
+Vehicle v = new Car();
+v.start();  // Car starts
+
+---------------------------------------------------------------
+Difference: Abstract Class vs Interface
+---------------------------------------------------------------
+Abstract Class:
+- Can have abstract + concrete methods.
+- Can have constructors.
+- Supports single inheritance.
+- Can have variables (instance & static).
+
+Interface:
+- Methods are abstract by default (except default, static, private).
+- No constructors.
+- Supports multiple inheritance.
+- Variables = public static final only.
+
+---------------------------------------------------------------
+Key Notes:
+---------------------------------------------------------------
+- Abstraction % in code:
+  - Abstract class → 0% to 100% abstraction.
+  - Interface → 100% abstraction (till Java 7).
+- Use abstract class when classes share a "is-a" relationship.
+- Use interface when unrelated classes share common behavior.
+
+---------------------------------------------------------------
+Real-life Examples:
+---------------------------------------------------------------
+- Abstract class: "Animal" → different animals implement sound().
+- Interface: "RemoteControl" → TV, AC, MusicPlayer implement remote behavior.
+- ATM user sees options (withdraw, deposit) but not the internal logic → abstraction.
+---------------------------------------------------------------
+*/

@@ -1,0 +1,85 @@
+/* 
+---------------------------------------------------------------
+Polymorphism in Java
+---------------------------------------------------------------
+
+Definition:
+- "Poly" = many, "morph" = forms → One thing behaves in many forms.
+- Ability of an object to take many forms (same method name, different behavior).
+
+---------------------------------------------------------------
+Types of Polymorphism:
+---------------------------------------------------------------
+
+1) Compile-time Polymorphism (Static Polymorphism)
+   - Achieved by **Method Overloading** and **Constructor Overloading**.
+   - Decision made by compiler (based on method signature).
+   - Faster than runtime polymorphism.
+
+Example:
+class Calculator {
+    int add(int a, int b) {
+        return a + b;
+    }
+    double add(double a, double b) {
+        return a + b;
+    }
+}
+Calculator c = new Calculator();
+System.out.println(c.add(2, 3));      // 5
+System.out.println(c.add(2.5, 3.5));  // 6.0
+
+---------------------------------------------------------------
+
+2) Runtime Polymorphism (Dynamic Polymorphism)
+   - Achieved by **Method Overriding**.
+   - Decision made at runtime (depends on object).
+   - Uses **upcasting** (parent reference → child object).
+
+Example:
+class Animal {
+    void sound() {
+        System.out.println("Animal makes sound");
+    }
+}
+class Dog extends Animal {
+    @Override
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+Animal obj = new Dog();  // Upcasting
+obj.sound();  // Dog barks
+
+---------------------------------------------------------------
+Important Notes:
+---------------------------------------------------------------
+- Overloading = Compile-time (method signature changes).
+- Overriding = Runtime (method body changes).
+- final methods cannot be overridden.
+- static methods cannot be overridden (they are hidden, not polymorphic).
+- private methods are not inherited → cannot be overridden.
+- Constructors are NOT polymorphic.
+
+---------------------------------------------------------------
+super and this in Polymorphism:
+---------------------------------------------------------------
+- "super" → call parent class method when overridden.
+- "this" → refer to current class object.
+
+Example:
+class Cat extends Animal {
+    void sound() {
+        super.sound(); // calls Animal’s sound()
+        System.out.println("Cat meows");
+    }
+}
+
+---------------------------------------------------------------
+Real-life Examples:
+---------------------------------------------------------------
+- Same person behaves as student at college, customer at shop, passenger in bus.
+- Method "draw()" → Circle.draw(), Square.draw(), Triangle.draw()
+
+---------------------------------------------------------------
+*/

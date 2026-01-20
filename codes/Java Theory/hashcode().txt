@@ -1,0 +1,70 @@
+/* 
+---------------------------------------------------------------
+hashCode() in Java
+---------------------------------------------------------------
+
+Definition:
+- `hashCode()` is a method of Object class.
+- Returns an int hash value (used for bucketing in hash-based collections).
+- Signature: public int hashCode()
+
+Default behavior:
+- In Object class, `hashCode()` usually returns memory address 
+  (converted to int) of the object → not unique, not stable.
+
+---------------------------------------------------------------
+Contract between hashCode() and equals():
+1. If two objects are equal (equals() == true), 
+   then their hashCode() must be the same.
+2. If two objects are not equal, hashCodes can still be same (collision possible).
+3. Consistency: multiple calls on same object during execution 
+   must return the same hash code (unless fields used in equals/hashCode change).
+
+---------------------------------------------------------------
+Why override hashCode()?
+- Required when overriding equals().
+- Needed for objects used in HashMap, HashSet, HashTable.
+- If not overridden correctly:
+  - Objects considered equal may end up in different buckets,
+    causing lookup failures.
+
+---------------------------------------------------------------
+Example:
+class Student {
+    int id;
+    String name;
+
+    @Override
+    public int hashCode() {
+        return id; // simple hash based on id
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Student)) return false;
+        Student s = (Student) obj;
+        return this.id == s.id && this.name.equals(s.name);
+    }
+}
+
+---------------------------------------------------------------
+Best Practices for hashCode():
+1. Always override hashCode() when equals() is overridden.
+2. Use same fields for hashCode() and equals().
+3. Try to spread objects uniformly across hash buckets.
+4. Avoid using mutable fields (else hashCode changes after insertion).
+5. Can use Objects.hash(...) (Java 7+):
+   @Override
+   public int hashCode() {
+       return Objects.hash(id, name);
+   }
+
+---------------------------------------------------------------
+Important Notes:
+- Hash collisions are normal, but collections handle them internally.
+- hashCode() is mainly used in: HashMap, HashSet, LinkedHashMap, HashTable.
+- Two unequal objects may have same hashCode() (but equals() will differ).
+- In Java 17+, records auto-generate proper equals() & hashCode().
+---------------------------------------------------------------
+*/

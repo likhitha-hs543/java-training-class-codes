@@ -1,0 +1,135 @@
+---------------------------------------------------------------
+Time Complexities in Java
+---------------------------------------------------------------
+---------------------------------------------------------------
+Complexity Analysis
+---------------------------------------------------------------
+- Big-O: upper bound (worst case).
+- Big-Ω: lower bound (best case).
+- Big-Θ: tight bound (average case).
+---------------------------------------------------------------
+
+Big-O Notation Basics
+---------------------------------------------------------------
+- O(1) → Constant time
+- O(log n) → Logarithmic time
+- O(n) → Linear time
+- O(n log n) → Linearithmic time
+- O(n^2) → Quadratic
+- O(2^n) → Exponential
+- O(n!) → Factorial (worst)
+---------------------------------------------------------------
+
+1) Arrays
+---------------------------------------------------------------
+Operation              | Time Complexity
+---------------------------------------------------------------
+Access (by index)      | O(1)
+Update (by index)      | O(1)
+Insert at end          | O(1) (if space) / O(n) (resize)
+Insert at middle       | O(n)
+Delete at end          | O(1)
+Delete at middle       | O(n)
+---------------------------------------------------------------
+
+2) Strings
+---------------------------------------------------------------
+Operation              | Time Complexity
+---------------------------------------------------------------
+Creation               | O(1)
+Concatenation (+)      | O(n) (new object)
+StringBuilder append() | O(1) amortized
+charAt / substring     | O(1)
+Search (contains)      | O(n)
+---------------------------------------------------------------
+
+3) ArrayList
+---------------------------------------------------------------
+Operation              | Time Complexity
+---------------------------------------------------------------
+Access (by index)      | O(1)
+Update (by index)      | O(1)
+Add at end             | O(1) amortized / O(n) (resize)
+Insert/remove middle   | O(n)
+Search by value        | O(n)
+---------------------------------------------------------------
+
+4) LinkedList
+---------------------------------------------------------------
+Operation              | Time Complexity
+---------------------------------------------------------------
+Access (by index)      | O(n)
+Insert at head/tail    | O(1)
+Insert at middle       | O(n)
+Delete head/tail       | O(1)
+Delete middle/value    | O(n)
+Search by value        | O(n)
+---------------------------------------------------------------
+
+5) Stack / Queue
+---------------------------------------------------------------
+Operation              | Time Complexity
+---------------------------------------------------------------
+Push / Enqueue         | O(1)
+Pop / Dequeue          | O(1)
+Peek / Front / Rear    | O(1)
+---------------------------------------------------------------
+
+6) HashMap / HashSet
+---------------------------------------------------------------
+Operation              | Time Complexity
+---------------------------------------------------------------
+Insert                 | O(1) avg, O(n) worst
+Delete                 | O(1) avg, O(n) worst
+Search (get/contains)  | O(1) avg, O(n) worst
+---------------------------------------------------------------
+
+7) TreeMap / TreeSet (Balanced BST)
+---------------------------------------------------------------
+Operation              | Time Complexity
+---------------------------------------------------------------
+Insert                 | O(log n)
+Delete                 | O(log n)
+Search                 | O(log n)
+---------------------------------------------------------------
+
+8) Sorting Algorithms
+---------------------------------------------------------------
+Algorithm              | Best   | Avg     | Worst
+---------------------------------------------------------------
+Bubble Sort            | O(n)  | O(n^2)  | O(n^2)
+Selection Sort         | O(n^2)| O(n^2)  | O(n^2)
+Insertion Sort         | O(n)  | O(n^2)  | O(n^2)
+Merge Sort             | O(n log n) all cases
+Quick Sort             | O(n log n) | O(n log n) | O(n^2)
+Heap Sort              | O(n log n) all cases
+Counting / Radix Sort  | O(n+k) (non-comparison)
+---------------------------------------------------------------
+
+9) Searching
+---------------------------------------------------------------
+Algorithm              | Time Complexity
+---------------------------------------------------------------
+Linear Search          | O(n)
+Binary Search          | O(log n) (sorted array only)
+---------------------------------------------------------------
+
+10) Common DP
+---------------------------------------------------------------
+Problem                 | Time Complexity
+---------------------------------------------------------------
+Fibonacci recursive     | O(2^n)
+Fibonacci with DP       | O(n)
+Knapsack (0/1)          | O(nW)
+Longest Common Subseq   | O(n*m)
+---------------------------------------------------------------
+
+---------------------------------------------------------------
+⚡ Key Notes:
+- Arrays → best for random access, bad for insertion/deletion.
+- LinkedList → good for insert/delete, bad for access/search.
+- HashMap/HashSet → O(1) avg, O(n) worst (collisions).
+- Balanced Trees → O(log n) operations.
+- Sorting → MergeSort/QuickSort/HeapSort are efficient.
+---------------------------------------------------------------
+*/

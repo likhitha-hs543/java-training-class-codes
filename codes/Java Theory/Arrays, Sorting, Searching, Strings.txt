@@ -1,0 +1,57 @@
+/* 
+---------------------------------------------------------------
+Java Arrays, Arrays class, Sorting, Searching, and Strings
+---------------------------------------------------------------
+
+ARRAY:
+- Fixed-size, indexed collection of elements of the same type.
+- Index starts from 0.
+- int[] arr = new int[5];  // default values are 0 for int, null for objects.
+- Length: arr.length (not a method).
+- Can be 1D or multidimensional (int[][] arr = new int[3][3]).
+
+ARRAYS CLASS (java.util.Arrays):
+- Utility class with static methods for arrays.
+- Common methods:
+  * Arrays.toString(arr) → prints array as string.
+  * Arrays.sort(arr) → sorts in ascending order.
+  * Arrays.sort(arr, Collections.reverseOrder()) → descending (for objects).
+  * Arrays.equals(arr1, arr2) → compares arrays element-wise.
+  * Arrays.copyOf(arr, newLength) → copies array to new length.
+  * Arrays.binarySearch(arr, key) → searches key in sorted array.
+  * Arrays.fill(arr, value) → fills all elements.
+
+SORTING:
+- Primitive arrays sorted with Arrays.sort() (Dual-Pivot Quicksort).
+- Object arrays use TimSort (merge + insertion sort).
+- Custom sorting: Arrays.sort(arr, comparator).
+  Example: Arrays.sort(strArr, (a, b) -> b.compareTo(a)); // descending
+
+SEARCHING:
+- Arrays.binarySearch(arr, key) → O(log n), requires sorted array.
+- If key found → returns index.
+- If key not found → returns -(insertion point) - 1.
+
+STRINGS:
+- String is immutable (once created, cannot be changed).
+- Common methods:
+  * str.length() → length of string.
+  * str.charAt(i) → char at index i.
+  * str.substring(start, end) → extract substring.
+  * str.indexOf("sub") / str.lastIndexOf("sub") → position of substring.
+  * str.equals(str2), str.equalsIgnoreCase(str2) → comparison.
+  * str.toLowerCase(), str.toUpperCase().
+  * str.trim() → removes leading/trailing spaces.
+  * str.split(" ") → splits string into array.
+- StringBuffer → mutable, thread-safe.
+- StringBuilder → mutable, faster, not thread-safe.
+
+---------------------------------------------------------------
+Important Notes:
+1. Array size is fixed → prefer ArrayList for dynamic size.
+2. Always sort before using Arrays.binarySearch().
+3. For large collections → use Collections.sort() with List, not Arrays.sort().
+4. String immutability means operations create new objects (use StringBuilder for efficiency in loops).
+5. Arrays are objects in Java → they inherit from Object class.
+---------------------------------------------------------------
+*/

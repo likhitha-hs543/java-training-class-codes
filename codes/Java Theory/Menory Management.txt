@@ -1,0 +1,95 @@
+/* 
+---------------------------------------------------------------
+Java Memory Management (Stack, Heap, GC, etc.)
+---------------------------------------------------------------
+
+1) Stack Memory
+---------------------------------------------------------------
+- Stores method calls, local variables, references to objects.
+- Follows LIFO (Last In First Out).
+- Memory is freed automatically when method ends.
+- Each thread has its own stack.
+
+Example:
+void method() {
+    int x = 10; // x stored in stack
+    MyClass obj = new MyClass(); // reference stored in stack, object in heap
+}
+
+---------------------------------------------------------------
+2) Heap Memory
+---------------------------------------------------------------
+- Stores all objects, instance variables, arrays.
+- Shared across all threads.
+- Objects are created here using 'new'.
+- Garbage Collector (GC) runs on heap to free unused objects.
+
+Example:
+String s = new String("Hello"); // object in heap
+
+---------------------------------------------------------------
+3) Method Area (a.k.a Metaspace in Java 8+)
+---------------------------------------------------------------
+- Stores class metadata, method bytecode, static variables.
+- Shared across all threads.
+
+---------------------------------------------------------------
+4) Garbage Collection (GC)
+---------------------------------------------------------------
+- Automatic process to reclaim memory of objects not referenced.
+- Helps avoid memory leaks.
+- Runs in background.
+
+Ways to suggest GC:
+System.gc();  // Request garbage collection
+Runtime.getRuntime().gc(); // Another way
+
+Note: It's just a "request", not guaranteed.
+
+---------------------------------------------------------------
+5) Finalization
+---------------------------------------------------------------
+- 'finalize()' method is called by GC before object is removed.
+- Rarely used in modern Java (deprecated since Java 9).
+
+Example:
+@Override
+protected void finalize() throws Throwable {
+    System.out.println("Object is being garbage collected");
+}
+
+---------------------------------------------------------------
+6) Strong, Weak, Soft, Phantom References
+---------------------------------------------------------------
+- Strong Reference: Normal object reference, not GC'd until reference gone.
+- Weak Reference: Object can be GC'd if no strong refs exist.
+- Soft Reference: Object GC'd only when memory is low.
+- Phantom Reference: Used for cleanup before GC.
+
+---------------------------------------------------------------
+7) Memory Leaks in Java
+---------------------------------------------------------------
+- Even with GC, memory leaks can happen if references are unintentionally kept.
+Example:
+List<Object> list = new ArrayList<>();
+while(true) {
+    list.add(new Object()); // Memory leak if not cleared
+}
+
+---------------------------------------------------------------
+8) 'this' vs 'super' keywords (related to memory too)
+---------------------------------------------------------------
+- this → Refers to current object.
+- super → Refers to parent class object.
+
+---------------------------------------------------------------
+Key Points to Remember:
+---------------------------------------------------------------
+- Stack → method calls, local vars, references (fast, limited).
+- Heap → objects & arrays (bigger, managed by GC).
+- Method Area → class-level info (static vars, methods).
+- GC is automatic → no need to manually free memory like in C/C++.
+- finalize() is deprecated → use try-with-resources / explicit cleanup.
+
+---------------------------------------------------------------
+*/

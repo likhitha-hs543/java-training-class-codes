@@ -1,0 +1,79 @@
+/* 
+---------------------------------------------------------------
+Strings in Java
+---------------------------------------------------------------
+
+1) String (Immutable Class)
+---------------------------------------------------------------
+- Defined in java.lang package.
+- Immutable → once created, cannot be changed.
+- Any modification creates a new object in String pool.
+- Stored in String Constant Pool (SCP).
+
+Example:
+String s1 = "Hello";
+String s2 = "Hello"; // refers to same SCP object
+String s3 = new String("Hello"); // creates new object in heap
+
+Important Methods:
+length(), charAt(), substring(), indexOf(), equals(), equalsIgnoreCase(),
+toUpperCase(), toLowerCase(), trim(), replace(), split(), contains(), startsWith(), endsWith()
+
+---------------------------------------------------------------
+2) StringBuffer (Mutable, Thread-Safe)
+---------------------------------------------------------------
+- Mutable → can be changed without creating new object.
+- Synchronized (thread-safe, slower).
+- Used in multi-threaded environments.
+
+Example:
+StringBuffer sb = new StringBuffer("Hello");
+sb.append(" World"); // modifies the same object
+
+Methods:
+append(), insert(), delete(), replace(), reverse(), capacity(), ensureCapacity()
+
+---------------------------------------------------------------
+3) StringBuilder (Mutable, Faster)
+---------------------------------------------------------------
+- Similar to StringBuffer (mutable).
+- Not synchronized (not thread-safe, but faster).
+- Preferred in single-threaded applications.
+
+Example:
+StringBuilder sb = new StringBuilder("Hello");
+sb.append(" World");
+
+Methods:
+Same as StringBuffer → append(), insert(), delete(), reverse(), capacity(), etc.
+
+---------------------------------------------------------------
+4) Performance
+---------------------------------------------------------------
+- String → slow for modifications (creates new objects).
+- StringBuffer → mutable, thread-safe, slower.
+- StringBuilder → mutable, not thread-safe, faster.
+
+---------------------------------------------------------------
+5) Important Notes
+---------------------------------------------------------------
+- Use String if content is fixed.
+- Use StringBuilder if content changes frequently in single-thread.
+- Use StringBuffer if content changes frequently in multi-thread.
+
+---------------------------------------------------------------
+Examples
+---------------------------------------------------------------
+String s = "Java";
+s.concat(" Rocks"); 
+System.out.println(s); // "Java" (unchanged)
+
+StringBuffer sb1 = new StringBuffer("Java");
+sb1.append(" Rocks");
+System.out.println(sb1); // "Java Rocks"
+
+StringBuilder sb2 = new StringBuilder("Java");
+sb2.append(" Rocks");
+System.out.println(sb2); // "Java Rocks"
+---------------------------------------------------------------
+*/

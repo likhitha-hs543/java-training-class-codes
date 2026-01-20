@@ -1,0 +1,84 @@
+/* 
+---------------------------------------------------------------
+Type Casting in Java
+---------------------------------------------------------------
+
+Definition:
+- Converting a variable from one data type to another.
+- Two main types: 
+  1. Widening (Implicit, Safe)
+  2. Narrowing (Explicit, Risky)
+
+---------------------------------------------------------------
+1) Widening Casting (Implicit)
+---------------------------------------------------------------
+- Smaller type → Larger type
+- Done automatically by Java
+- No data loss (safe)
+
+byte → short → int → long → float → double
+
+Example:
+int x = 10;
+double y = x;  // int to double (automatic)
+
+---------------------------------------------------------------
+2) Narrowing Casting (Explicit)
+---------------------------------------------------------------
+- Larger type → Smaller type
+- Must be done manually using (type)
+- May cause data loss (risky)
+
+Example:
+double d = 9.78;
+int i = (int) d;   // double to int
+// i = 9 (fraction lost)
+
+---------------------------------------------------------------
+3) Type Promotion in Expressions
+---------------------------------------------------------------
+- When different data types are used in an expression:
+  → smaller types automatically promoted to larger type
+- byte, short, char → promoted to int
+- Then normal widening rules apply
+
+Example:
+byte b1 = 10, b2 = 20;
+byte b3 = (byte) (b1 + b2);  
+// b1+b2 promoted to int → need cast back to byte
+
+---------------------------------------------------------------
+4) Wrapper Classes and Casting
+---------------------------------------------------------------
+- Autoboxing: primitive → object
+- Unboxing: object → primitive
+
+Integer num = 10;       // Autoboxing
+int x = num;            // Unboxing
+
+---------------------------------------------------------------
+5) Special Notes:
+---------------------------------------------------------------
+- char can be promoted to int (ASCII/Unicode value).
+- boolean cannot be type cast to any other type.
+- Casting reference types:
+   - Upcasting → subclass to superclass (safe, implicit).
+   - Downcasting → superclass to subclass (explicit, risky).
+   - Check using "instanceof".
+
+---------------------------------------------------------------
+Examples:
+---------------------------------------------------------------
+Widening:
+int a = 100;
+long l = a;   // OK
+
+Narrowing:
+long x = 100L;
+int y = (int) x;   // OK but explicit
+
+Type Promotion:
+char c = 'A';
+int ascii = c;  // 65
+---------------------------------------------------------------
+*/

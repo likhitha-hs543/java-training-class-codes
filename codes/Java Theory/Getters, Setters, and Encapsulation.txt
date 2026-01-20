@@ -1,0 +1,79 @@
+/* 
+---------------------------------------------------------------
+Getters, Setters, and Encapsulation in Java
+---------------------------------------------------------------
+
+Definition:
+- Getter → method used to read (get) the value of a private field.
+- Setter → method used to modify (set) the value of a private field.
+- Together, they allow controlled access to private variables.
+
+---------------------------------------------------------------
+Encapsulation:
+- Binding of data (fields) and methods (getters/setters) into a single unit (class).
+- Achieved by:
+  1. Declaring fields private.
+  2. Providing public getters & setters.
+- Benefits:
+  - Data hiding → prevents direct access from outside.
+  - Control → can validate before setting.
+  - Flexibility → internal changes won’t affect external code.
+
+---------------------------------------------------------------
+Example:
+class Student {
+    private String name;
+    private int age;
+
+    // Getter
+    public String getName() {
+        return name;
+    }
+
+    // Setter with validation
+    public void setName(String name) {
+        if (name != null && !name.isEmpty()) {
+            this.name = name;
+        }
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public void setAge(int age) {
+        if (age > 0) {
+            this.age = age;
+        }
+    }
+}
+
+---------------------------------------------------------------
+Notes:
+- Use "this" keyword in setters to differentiate between 
+  local parameter and instance variable (this.age = age).
+- Setters can include validation to prevent invalid data.
+- Getters provide read-only access if setter is not present.
+- You can have:
+  - Only getter → read-only property.
+  - Only setter → write-only property.
+
+---------------------------------------------------------------
+Something more:
+- IDEs (like VS Code, IntelliJ, Eclipse) can auto-generate getters & setters.
+- Instead of getters/setters → in Java 14+, use `record` (auto generates them).
+- "Bean convention": methods named getX(), setX(), isX() (for boolean fields).
+
+---------------------------------------------------------------
+Example with boolean:
+private boolean active;
+
+public boolean isActive() {   // getter convention for boolean
+    return active;
+}
+
+public void setActive(boolean active) {
+    this.active = active;
+}
+---------------------------------------------------------------
+*/

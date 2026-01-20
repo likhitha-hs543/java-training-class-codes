@@ -1,0 +1,85 @@
+/* 
+---------------------------------------------------------------
+METHODS IN JAVA
+---------------------------------------------------------------
+
+Definition:
+- A method is a block of code that performs a task and can be reused.
+- Helps in code reusability, modularity, and readability.
+- Syntax:
+  returnType methodName(parameters) {
+      // body
+      return value; // if returnType is not void
+  }
+
+---------------------------------------------------------------
+TYPES OF METHODS:
+1. Predefined (Library) Methods
+   - Provided by Java libraries (e.g., Math.max(), System.out.println()).
+
+2. User-defined Methods
+   - Written by the programmer.
+
+3. Static Methods
+   - Declared with `static` keyword.
+   - Belong to class, not object.
+   - Called using ClassName.methodName().
+   - Cannot access non-static (instance) members directly.
+
+4. Instance Methods
+   - Belong to an object (non-static).
+   - Need object reference to call.
+
+5. Abstract Methods
+   - Declared without body, must be implemented by subclass.
+   - Only in abstract classes or interfaces.
+   Example: abstract void run();
+
+6. Final Methods
+   - Declared with `final` keyword.
+   - Cannot be overridden by subclass.
+
+7. Synchronized Methods
+   - Used in multithreading for thread safety.
+
+---------------------------------------------------------------
+IMPORTANT KEYWORDS:
+- return: returns a value from a method.
+- void: method returns nothing.
+- this: refers to current object.
+- super: calls parent method when overridden.
+
+---------------------------------------------------------------
+METHOD SIGNATURE:
+- Combination of method name + parameter list.
+- Return type is NOT part of signature.
+
+---------------------------------------------------------------
+METHOD OVERLOADING:
+- Same method name, different parameter list.
+- Compile-time polymorphism.
+
+METHOD OVERRIDING:
+- Same method name & parameters, different class (inheritance).
+- Runtime polymorphism.
+
+---------------------------------------------------------------
+ACCESS MODIFIERS (Visibility):
+- public: accessible everywhere.
+- protected: accessible in same package + subclasses.
+- default (no modifier): package-private, accessible only in same package.
+- private: accessible only within class.
+
+---------------------------------------------------------------
+SPECIAL NOTES:
+1. main() method:
+   - Entry point of Java program.
+   - Signature: public static void main(String[] args).
+2. Static methods cannot use `this` or `super`.
+3. Recursive methods: methods calling themselves.
+4. Varargs (Java 5+): method with variable arguments.
+   Example: void print(int... nums) { }
+5. Method parameters are always passed by value in Java.
+   - For objects: the reference (address) is passed by value.
+---------------------------------------------------------------
+*/

@@ -1,0 +1,81 @@
+/* 
+---------------------------------------------------------------
+METHOD & CONSTRUCTOR OVERLOADING vs OVERRIDING
+---------------------------------------------------------------
+
+🔹 METHOD OVERLOADING (Compile-time Polymorphism):
+- Same method name, different parameter list.
+- Return type may differ (but params must differ).
+- Happens in same class (or subclass).
+- Resolved at compile time.
+
+Example:
+class Test {
+    void show(int a) { ... }
+    void show(String b) { ... }
+}
+
+Rules:
+1. Parameter list must be different (number/type).
+2. Return type alone is not enough.
+3. Can overload static, final, or private methods.
+
+---------------------------------------------------------------
+
+🔹 METHOD OVERRIDING (Runtime Polymorphism):
+- Same method name, same parameter list, same return type (or covariant).
+- Must involve parent-child (inheritance).
+- Resolved at runtime → dynamic polymorphism.
+
+Example:
+class Parent { void show() {...} }
+class Child extends Parent {
+    @Override void show() {...}
+}
+
+Rules:
+1. Same signature, same or covariant return type.
+2. Access modifier: cannot reduce visibility.
+3. Only inherited methods can be overridden (not private, static, or final).
+4. Constructors cannot be overridden.
+
+---------------------------------------------------------------
+
+🔹 CONSTRUCTOR OVERLOADING:
+- Same class, multiple constructors with different parameter lists.
+- Example:
+  class A {
+      A() { ... }                 // no-arg
+      A(int x) { ... }            // param
+      A(String s, int y) { ... }  // different param list
+  }
+- Very common in real-world code for flexible object creation.
+
+Rules:
+1. Parameter list must differ.
+2. this() can be used to call one constructor from another.
+
+---------------------------------------------------------------
+
+🔹 CONSTRUCTOR OVERRIDING:
+- ❌ Not possible in Java.
+- Why? Because constructors are not inherited by subclasses.
+- However, parent constructors can be called from child using super().
+
+---------------------------------------------------------------
+IMPORTANT DIFFERENCES:
+
+1. Overloading:
+   - Compile-time
+   - Same class
+   - Parameter list differs
+   - Can apply to methods & constructors
+
+2. Overriding:
+   - Runtime
+   - Requires inheritance
+   - Same signature
+   - Applies only to methods (not constructors)
+
+---------------------------------------------------------------
+*/

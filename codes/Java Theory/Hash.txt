@@ -1,0 +1,118 @@
+/* 
+---------------------------------------------------------------
+Hash-based Collections in Java
+---------------------------------------------------------------
+
+1) HashMap
+---------------------------------------------------------------
+- Part of java.util package.
+- Stores data as key-value pairs.
+- Duplicate keys not allowed, values can be duplicated.
+- Allows one null key and multiple null values.
+- Not synchronized (not thread-safe).
+- Order of elements is not guaranteed.
+- Faster than Hashtable (no synchronization overhead).
+
+Example:
+HashMap<Integer, String> map = new HashMap<>();
+map.put(1, "Apple");
+map.put(2, "Banana");
+map.put(3, "Cherry");
+System.out.println(map.get(2));  // Banana
+
+---------------------------------------------------------------
+2) Hashtable
+---------------------------------------------------------------
+- Legacy class (older than HashMap).
+- Similar to HashMap (key-value pairs).
+- Does NOT allow null key or null value.
+- Synchronized (thread-safe, but slower).
+- Rarely used now, replaced by ConcurrentHashMap for thread safety.
+
+Example:
+Hashtable<Integer, String> table = new Hashtable<>();
+table.put(1, "Red");
+table.put(2, "Green");
+// table.put(null, "Blue");  // ❌ Not allowed
+
+---------------------------------------------------------------
+3) HashSet
+---------------------------------------------------------------
+- Implements Set interface.
+- Stores only unique elements (no duplicates).
+- Backed internally by HashMap.
+- Allows only one null element.
+- No guaranteed order of elements.
+
+Example:
+HashSet<String> set = new HashSet<>();
+set.add("Apple");
+set.add("Banana");
+set.add("Apple");  // duplicate ignored
+System.out.println(set); // [Apple, Banana]
+
+---------------------------------------------------------------
+4) LinkedHashMap
+---------------------------------------------------------------
+- Extends HashMap.
+- Maintains insertion order of keys.
+- Slightly slower than HashMap (because of ordering).
+
+Example:
+LinkedHashMap<Integer, String> lmap = new LinkedHashMap<>();
+lmap.put(1, "Dog");
+lmap.put(2, "Cat");
+System.out.println(lmap); // {1=Dog, 2=Cat}
+
+---------------------------------------------------------------
+5) LinkedHashSet
+---------------------------------------------------------------
+- Extends HashSet.
+- Maintains insertion order of elements.
+- Unique elements only.
+
+Example:
+LinkedHashSet<String> lset = new LinkedHashSet<>();
+lset.add("A");
+lset.add("B");
+System.out.println(lset); // [A, B]
+
+---------------------------------------------------------------
+6) TreeMap
+---------------------------------------------------------------
+- Implements NavigableMap (SortedMap).
+- Stores key-value pairs in sorted order (based on keys).
+- Null keys not allowed, but null values allowed.
+- Slower than HashMap (because of sorting).
+
+Example:
+TreeMap<Integer, String> tmap = new TreeMap<>();
+tmap.put(3, "X");
+tmap.put(1, "Y");
+System.out.println(tmap); // {1=Y, 3=X}
+
+---------------------------------------------------------------
+7) TreeSet
+---------------------------------------------------------------
+- Implements NavigableSet (SortedSet).
+- Stores unique elements in sorted order.
+- No null allowed (in natural order).
+- Slower than HashSet (because of sorting).
+
+Example:
+TreeSet<Integer> tset = new TreeSet<>();
+tset.add(10);
+tset.add(5);
+tset.add(20);
+System.out.println(tset); // [5, 10, 20]
+
+---------------------------------------------------------------
+Important Differences:
+---------------------------------------------------------------
+HashMap   vs Hashtable   → (Not synchronized, allows null) vs (Synchronized, no nulls)
+HashSet   vs TreeSet     → (Unordered, faster) vs (Sorted order, slower)
+HashMap   vs TreeMap     → (Unordered, faster) vs (Sorted by keys)
+HashSet   vs LinkedHashSet → (Unordered) vs (Maintains insertion order)
+
+---------------------------------------------------------------
+*/

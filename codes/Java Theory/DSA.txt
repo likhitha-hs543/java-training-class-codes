@@ -1,0 +1,179 @@
+/* 
+---------------------------------------------------------------
+📘 DSA (Data Structures & Algorithms) Cheat Sheet
+---------------------------------------------------------------
+
+1) Complexity Analysis
+---------------------------------------------------------------
+- Time Complexity: how runtime grows w.r.t input size
+- Space Complexity: memory used by algorithm
+- Big-O Notation:
+   O(1) < O(log n) < O(n) < O(n log n) < O(n^2) < O(2^n) < O(n!)
+
+---------------------------------------------------------------
+2) Arrays
+---------------------------------------------------------------
+- Fixed size, contiguous memory.
+- Random access = O(1).
+- Insert/Delete middle = O(n).
+- Use: when size is fixed & need fast access.
+
+---------------------------------------------------------------
+3) Strings
+---------------------------------------------------------------
+- Immutable in Java.
+- StringBuilder / StringBuffer = mutable.
+- Operations: search, substring, concatenation.
+- Time complexity: concatenation (O(n)), search (O(n)).
+
+---------------------------------------------------------------
+4) Linked List
+---------------------------------------------------------------
+- Nodes connected with pointers (next / prev).
+- Singly Linked List, Doubly Linked List, Circular.
+- Insert/Delete at head/tail = O(1).
+- Search by value = O(n).
+- Use: frequent insertions/deletions.
+
+---------------------------------------------------------------
+5) Stack
+---------------------------------------------------------------
+- LIFO (Last In First Out).
+- push(), pop(), peek() → O(1).
+- Implemented using array or LinkedList.
+- Use: Undo feature, Recursion calls, Balanced parentheses.
+
+---------------------------------------------------------------
+6) Queue
+---------------------------------------------------------------
+- FIFO (First In First Out).
+- enqueue(), dequeue() → O(1).
+- Variants: Circular Queue, Deque, Priority Queue.
+- Use: Scheduling, Buffers.
+
+---------------------------------------------------------------
+7) Hashing (HashMap, HashSet, Hashtable)
+---------------------------------------------------------------
+- Key-value mapping.
+- Average case: O(1), Worst case: O(n).
+- HashMap → not synchronized, allows null.
+- Hashtable → synchronized, no nulls.
+- HashSet → stores unique elements, based on HashMap.
+
+---------------------------------------------------------------
+8) Trees
+---------------------------------------------------------------
+- Hierarchical data structure.
+- Binary Tree: each node has ≤ 2 children.
+- BST: left < root < right.
+- Traversals:
+   - Inorder (LNR)
+   - Preorder (NLR)
+   - Postorder (LRN)
+   - Level Order (BFS).
+- Height/Balanced Trees:
+   - AVL, Red-Black Tree → O(log n) operations.
+
+---------------------------------------------------------------
+9) Heap
+---------------------------------------------------------------
+- Complete binary tree.
+- Max-Heap → parent ≥ children.
+- Min-Heap → parent ≤ children.
+- Insert/Delete → O(log n).
+- Use: Priority Queue, Heap Sort.
+
+---------------------------------------------------------------
+10) Graphs
+---------------------------------------------------------------
+- G(V, E) where V = vertices, E = edges.
+- Representations:
+   - Adjacency Matrix → O(V^2)
+   - Adjacency List → O(V+E)
+- Traversals:
+   - BFS → O(V+E)
+   - DFS → O(V+E)
+- Shortest Path:
+   - Dijkstra → O((V+E) log V)
+   - Bellman-Ford → O(VE)
+   - Floyd-Warshall → O(V^3)
+
+---------------------------------------------------------------
+11) Searching
+---------------------------------------------------------------
+- Linear Search → O(n).
+- Binary Search (sorted) → O(log n).
+
+---------------------------------------------------------------
+12) Sorting
+---------------------------------------------------------------
+- Bubble Sort → O(n^2).
+- Selection Sort → O(n^2).
+- Insertion Sort → O(n^2) (O(n) best).
+- Merge Sort → O(n log n).
+- Quick Sort → O(n log n) avg, O(n^2) worst.
+- Heap Sort → O(n log n).
+- Counting/Radix Sort → O(n+k).
+
+---------------------------------------------------------------
+13) Recursion
+---------------------------------------------------------------
+- Function calls itself.
+- Base case needed to stop recursion.
+- Stack memory used → risk of StackOverflowError.
+- Often optimized with DP or iteration.
+
+---------------------------------------------------------------
+14) Dynamic Programming (DP)
+---------------------------------------------------------------
+- Break problem into subproblems.
+- Top-Down (Memoization) / Bottom-Up (Tabulation).
+- Common Problems:
+   - Fibonacci
+   - Longest Common Subsequence
+   - Knapsack
+   - Coin Change
+   - LIS
+   - Matrix Path.
+
+---------------------------------------------------------------
+15) Greedy Algorithms
+---------------------------------------------------------------
+- Make locally optimal choice → hope for global optimum.
+- Examples:
+   - Activity Selection
+   - Huffman Coding
+   - Minimum Spanning Tree (Prim’s, Kruskal’s)
+
+---------------------------------------------------------------
+16) Divide and Conquer
+---------------------------------------------------------------
+- Break into subproblems, solve recursively, combine.
+- Examples:
+   - Merge Sort
+   - Quick Sort
+   - Binary Search
+
+---------------------------------------------------------------
+17) Backtracking
+---------------------------------------------------------------
+- Try all possibilities, backtrack if not valid.
+- Examples:
+   - N-Queens
+   - Rat in a Maze
+   - Sudoku Solver
+
+---------------------------------------------------------------
+18) Common Data Structures (Java)
+---------------------------------------------------------------
+- Array
+- String
+- ArrayList
+- LinkedList
+- Stack
+- Queue / Deque
+- HashMap / HashSet / Hashtable
+- TreeSet / TreeMap
+- PriorityQueue (Heap)
+---------------------------------------------------------------
+*/

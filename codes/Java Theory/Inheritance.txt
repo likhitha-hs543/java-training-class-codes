@@ -1,0 +1,86 @@
+/* 
+---------------------------------------------------------------
+Inheritance in Java
+---------------------------------------------------------------
+
+Definition:
+- Process where one class (child/derived/subclass) acquires the properties 
+  and behaviors (fields & methods) of another class (parent/superclass).
+- Keyword used: "extends"
+
+---------------------------------------------------------------
+Syntax:
+---------------------------------------------------------------
+class Parent {
+    void display() {
+        System.out.println("I am Parent");
+    }
+}
+
+class Child extends Parent {
+    void show() {
+        System.out.println("I am Child");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Child c = new Child();
+        c.display(); // inherited method
+        c.show();
+    }
+}
+
+---------------------------------------------------------------
+Types of Inheritance in Java
+---------------------------------------------------------------
+1) Single Inheritance
+   - One parent → One child
+   - class A → class B
+
+2) Multilevel Inheritance
+   - Chain of inheritance
+   - class A → class B → class C
+
+3) Hierarchical Inheritance
+   - One parent → multiple children
+   - class A → class B, class C
+
+4) Hybrid Inheritance
+   - Combination of above.
+   - ❌ Not directly supported in Java (to avoid ambiguity).
+   - ✅ Achieved using Interfaces.
+
+❌ Multiple Inheritance (two parents → one child) is NOT supported in Java with classes.
+   - Reason: Diamond Problem (ambiguity).
+   - ✅ Solved by using interfaces.
+
+---------------------------------------------------------------
+Key Points:
+---------------------------------------------------------------
+- Constructors are NOT inherited, but child class can call parent constructor using `super()`.
+- Private members of parent are NOT accessible directly in child.
+- Protected & public members are accessible in child.
+- Inheritance promotes **code reusability**.
+- `super` keyword is used to:
+     1. Call parent constructor.
+     2. Access parent methods.
+     3. Access parent variables when overridden/shadowed.
+- Method Overriding comes into play with inheritance (runtime polymorphism).
+
+---------------------------------------------------------------
+Real-life Example:
+---------------------------------------------------------------
+- Animal → Dog
+- Vehicle → Car
+- Person → Student → CollegeStudent
+
+---------------------------------------------------------------
+Advantages:
+---------------------------------------------------------------
+✔ Code reusability  
+✔ Method overriding (runtime polymorphism)  
+✔ Improves readability and maintainability  
+
+---------------------------------------------------------------
+*/
